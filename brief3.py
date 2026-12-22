@@ -87,7 +87,16 @@ __________________________________________
 lecteur par lecteur (parmi les emprunts déjà rendus) ?
 ____________________________________________
 """
-
+"""fait la moyenne de chaque lecteurs (moyenne_lecteurs), en groupant la lecteur_id du tableau emprunts, 
+les jour d'emprunts (var = en_jours)"""
 moyenne_lecteurs = emprunts.groupby("lecteur_id")["en_jours"].mean()
 
+# affiche la varriable moyenne_lecteurs
 print(moyenne_lecteurs)
+
+"""
+__________________________________________
+8/ Classer les lecteurs du plus actif (le plus d'emprunts) au moins actif.
+____________________________________________
+"""
+
