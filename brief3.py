@@ -100,7 +100,28 @@ __________________________________________
 ____________________________________________
 """
 # range par ordre décroissant, la moyenne des jours de chaque utilisateurs
-ordre = moyenne_lecteurs.sort_values(ascending=False) 
-
+# "ascending=True" range par ordre croissant, pour décroissant : ascending=False
+""" ordre = moyenne_lecteurs.sort_values(ascending=True) 
 # affiche les résultats, en ordre
-print (ordre)
+print (ordre)"""
+
+
+# Relie les 2 tableaux (tableau emprunts aux tableau lecteurs), grace à lecteur_id de emprunts = id de lecteurs)
+complet = pd.merge(
+    emprunts, lecteurs, 
+    left_on="lecteur_id", 
+    right_on="id"
+   
+)
+#  en utilisant la colonne "nom", du tableau complet, je fais la des jours de chaque utilisateurs
+moyennes_lecteurs = complet.groupby("nom")["en_jours"].mean()
+
+# range le résulta des moyenne des dates, par ordre décroissant, de chaques lecteurs
+ordre_p_date = moyennes_lecteurs.sort_values(ascending=False)
+# affiche l'ordre
+print (ordre_p_date)
+
+# range le résulta du nombre d'emprunts, par ordre décroissant, de chaques lecteurs
+ordre_nbr_emprun = nb_emp_elev.sort_values(ascending=False)
+# affiche le nombre nombre d'emprunts par ordre décroissant
+print (ordre_nbr_emprun)
