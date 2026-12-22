@@ -92,11 +92,11 @@ les jour d'emprunts (var = en_jours)"""
 moyenne_lecteurs = emprunts.groupby("lecteur_id")["en_jours"].mean()
 
 # affiche la varriable moyenne_lecteurs
-print(moyenne_lecteurs)
+# print(moyenne_lecteurs)
 
 """
 __________________________________________
-8/ Classer les lecteurs du plus actif (le plus d'emprunts) au moins actif.
+8/ Classer les lecteurs du plus actif du plus au moins actif (par moyenne de jour et nombre d'emprunt).
 ____________________________________________
 """
 # range par ordre décroissant, la moyenne des jours de chaque utilisateurs
@@ -113,6 +113,8 @@ complet = pd.merge(
     right_on="id"
    
 )
+"""
+# a) range le tableau en fonction de la moyenne de jour
 #  en utilisant la colonne "nom", du tableau complet, je fais la des jours de chaque utilisateurs
 moyennes_lecteurs = complet.groupby("nom")["en_jours"].mean()
 
@@ -120,8 +122,12 @@ moyennes_lecteurs = complet.groupby("nom")["en_jours"].mean()
 ordre_p_date = moyennes_lecteurs.sort_values(ascending=False)
 # affiche l'ordre
 print (ordre_p_date)
+""""
 
+"""
+# b) range le tableau en fonction du nombre d'emprunt
 # range le résulta du nombre d'emprunts, par ordre décroissant, de chaques lecteurs
 ordre_nbr_emprun = nb_emp_elev.sort_values(ascending=False)
 # affiche le nombre nombre d'emprunts par ordre décroissant
 print (ordre_nbr_emprun)
+"""
