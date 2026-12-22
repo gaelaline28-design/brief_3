@@ -99,5 +99,8 @@ __________________________________________
 8/ Classer les lecteurs du plus actif (le plus d'emprunts) au moins actif.
 ____________________________________________
 """
-# affiche les résultats, par ordre décroissant, la moyenne des jours de chaque utilisateurs  
-print (moyenne_lecteurs.sort_values(ascending=False))
+# range par ordre décroissant, la moyenne des jours de chaque utilisateurs
+ordre = moyenne_lecteurs.sort_values(ascending=False) 
+
+# affiche les résultats, en ordre
+print (ordre)
