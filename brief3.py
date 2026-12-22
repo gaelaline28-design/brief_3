@@ -10,7 +10,7 @@ __________________________________________
 1/ Combien de lecteurs sont inscrits au total ?
 ____________________________________________
 """
-# je demande d'afficher le nombre de ligne dans le tableau "lecteurs"
+# demande d'afficher le nombre de ligne dans le tableau "lecteurs"
 # print (len(lecteurs))
 
 """
@@ -18,7 +18,7 @@ __________________________________________
 2/ Combien d'emprunts ont été réalisés en tout ?
 ____________________________________________
 """
-# je demande d'afficher le nombre de ligne dans le tableau "emprunts"
+# affiche le nombre de ligne dans le tableau "emprunts"
 # print (len(emprunts))
 
 """
@@ -31,10 +31,10 @@ emprunts_eleves = emprunts.merge(   # je mets dans la variable emprunts_eleves l
     left_on="lecteur_id",           # grace à la PRIMARY KEY           
     right_on="id",                  # et la from key            
 )
-# je mets dans la variable nb_emp_elev en groupant par nom le nombre de lignes
+# mets dans la variable nb_emp_elev en groupant par nom le nombre de lignes
 nb_emp_elev = emprunts_eleves.groupby("nom").size()
 
-# j'affiche le nombre de ligne
+# affiche le nombre de ligne
 # print(nb_emp_elev)
 
 """
@@ -42,8 +42,8 @@ __________________________________________
 4/ Quels lecteurs ont emprunté plus de 3 livres ?
 ____________________________________________
 """
-""" je réccupère le tableau  nb_emp_elev, créé précédemment, 
-où je vérifie si le nombre de livre emprunté est supérieur à 3"""
+""" affiche le tableau nb_emp_elev, en réccupèrant le tableau  nb_emp_elev, créé précédemment, 
+et en vérifiant si le nombre de livre emprunté est supérieur à 3"""
 # print (nb_emp_elev[nb_emp_elev>3])
 
 """
@@ -52,11 +52,11 @@ __________________________________________
 médiathèque possède-t-elle au total ?
 ____________________________________________
 """
-"""je groupe le tableau livres, en fonction du genre, je compte le nombre de livres, 
-pour chaques genre, et je le mets dans le tableau 'nb_genre' """
+""" groupe le tableau livres, en fonction du genre, compte le nombre de livres, 
+pour chaques genre, et mets dans le tableau 'nb_genre' """
 nb_genre = livres.groupby("genre").size()
 
-# je l'affiche
+# affiche le nombre de chaque genre
 # print(nb_genre)
 
 """
@@ -65,16 +65,29 @@ __________________________________________
 (en jours), parmi ceux déjà rendus ?
 ____________________________________________
 """
-# je convertie les dates en format numérique (précédemment ils etaient en char)
+# convertie les dates en format numérique (précédemment ils etaient en char)
 emprunts  = pd.read_csv(
     "emprunts.csv", 
     parse_dates=["date_emprunt", "date_retour"]
 )
 
+# calcule les jours d'emprunts de chaque lignes
+emprunts ["en_jours"]= emprunts["date_retour"] - emprunts["date_emprunt"]
 
+# calcule la moyenne de tout les jours d'emprunts
+# .mean() retire déjà automatiquement les dates sans retour (NaT)
+moyenne = emprunts["en_jours"].dt.days.mean()
 
-"""jours [["en_jours"]]= emprunts[date_retour] - emprunts[date_emprunt]"""
+# affiche la moyenne
+# print (moyenne)
 
-"""moyenne_emprunts = len(jours)"""
+"""
+__________________________________________
+7/ Quelle est la durée moyenne d'emprunt, 
+lecteur par lecteur (parmi les emprunts déjà rendus) ?
+____________________________________________
+"""
 
-print (emprunts)
+moyenne_lecteurs = emprunts.groupby("lecteur_id")["en_jours"].mean()
+
+print(moyenne_lecteurs)

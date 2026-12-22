@@ -15,12 +15,12 @@ notes = pd.DataFrame({
     "date_correction" : ["2026-01-17", "2026-01-20", None, "2026-02-05", "2026-02-09", "2026-02-10"],
 })
 
-# je compte le nombre d'entrées comme count() ferais
+                                      # je compte le nombre d'entrées comme count() ferais
 # len est l'équivalent du count dans le sql
 print (len(eleves)) #j'affiche le nbr de lignes dans le tableau élèves
 # __________________________________________________
 
-# compte le nombre d'entrée de la colonne matière
+                                 # compte le nombre d'entrée de la colonne matière
 print (len(notes["matiere"])) # ou print (len(notes.matiere))
 # ___________________________________________________
 
@@ -30,7 +30,7 @@ print (type(notes)) # dataFrame
 print (type(notes["note"])) # série"""
 # ___________________________________________________
 
-""" afficher les notes > 12
+                                    """ afficher les notes > 12
  filtre = where"""
 
 """# j'affiche les "note", qui se trouve dans le tableau notes, suppérieure à 12
